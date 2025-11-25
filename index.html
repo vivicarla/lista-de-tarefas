@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Nahidas</title>
+</head>
+<body>
+    <h1>Lista de nahidas</h1>
+    <div id="nahidaTarefa">
+        <input id="adicionarNahida" placeholder="Escreva sua nova nahida" type="text"/> <br><br>
+        <button id="botaoNahida">adicionar Nahida</button>
+    </div>
+    <ul id="minhaLista"></ul>
+    <script>
+        const adicionarNahida = document.getElementById("adicionarNahida");
+
+        const minhaLista = document.getElementById("minhaLista");
+
+        const botaoNahida = document.getElementById("botaoNahida");
+
+        function adicionarNahida(){
+            const texto = adicionarNahida.value.trim();
+            if(texto===""){
+                alert("Digite uma Nahida")
+                return;
+            }
+      
+        }
+
+        const li = document.createElement('li');
+        li.textContent=texto;
+        const div = document.createElement('div');
+        area.className
+
+    </script>
+</body>
+</html>
