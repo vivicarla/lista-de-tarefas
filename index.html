@@ -1,38 +1,80 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Nahidas</title>
+    <title>Lista de tarefas</title>
+    <style>
+        .concluida{
+            text-decoration: line-through;
+
+        }
+    </style>
 </head>
+   
 <body>
-    <h1>Lista de nahidas</h1>
-    <div id="nahidaTarefa">
-        <input id="adicionarNahida" placeholder="Escreva sua nova nahida" type="text"/> <br><br>
-        <button id="botaoNahida">adicionar Nahida</button>
+    <h1>Lista de tarefas</h1>
+    <div id="novaTarefa">
+        <input id="adicionarTarefa" placeholder="Escreva sua nova tarefa" type="text" />
+        <button id="botaoTarefa">Adicionar Tarefa</button>
     </div>
-    <ul id="minhaLista"></ul>
+    <ol id="minhaLista"></ol>
+    
     <script>
-        const adicionarNahida = document.getElementById("adicionarNahida");
-
+        const adicionarTarefa = document.getElementById("adicionarTarefa");
         const minhaLista = document.getElementById("minhaLista");
+        const botaoTarefa = document.getElementById("botaoTarefa");
 
-        const botaoNahida = document.getElementById("botaoNahida");
+        function criarTarefa() {
 
-        function adicionarNahida(){
-            const texto = adicionarNahida.value.trim();
-            if(texto===""){
-                alert("Digite uma Nahida")
+            const texto = adicionarTarefa.value.trim();
+            if (texto === "") {
+                alert("Digite uma tarefa");
                 return;
             }
-      
-        }
 
-        const li = document.createElement('li');
-        li.textContent=texto;
-        const div = document.createElement('div');
-        area.className
+
+
+            const li = document.createElement('li');
+            li.textContent = texto;
+            const area = document.createElement('div');
+            area.className = area;
+
+            const btnConcluir = document.createElement('button');
+            btnConcluir.textContent = 'Concluir';
+            btnConcluir.addEventListener('click', function () {
+                li.classList.toggle('concluida');
+            });
+
+            const btnRemover = document.createElement('button');
+            btnRemover.textContent = 'Remover';
+            btnRemover.addEventListener('click', function () {
+                minhaLista.appendChild(li);
+            });
+            area.appendChild(btnConcluir);
+            area.appendChild(btnRemover);
+
+            const spanTexto = document.createElement('span');
+            spanTexto.textContent = texto;
+            li.textContent = "";
+            li.appendChild(spanTexto);
+            li.appendChild(area);
+            minhaLista.appendChild(li);
+
+            adicionarTarefa.value = "";
+            adicionarTarefa.focus();
+        }
+        botaoTarefa.addEventListener('click', criarTarefa);
+        adicionarTarefa.addEventListener('keydom', function(e){
+            if(e.key==='Enter'){
+            criarTarefa();
+        }
+        });
+
 
     </script>
+
 </body>
+
 </html>
